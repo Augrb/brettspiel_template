@@ -1,0 +1,195 @@
+[gd_scene load_steps=4 format=3 uid="uid://cx17ns7iwm2ub"]
+
+[ext_resource type="Script" uid="uid://cb6a7tbaehwdi" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c1vo1576x2ju" path="res://basic_tile.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bgs7hre5pbm2v" path="res://player.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="Board" type="Node2D" parent="."]
+
+[node name="BasicTile" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(75, 75)
+neighbors = [NodePath("../BasicTile2"), NodePath("../BasicTile3")]
+
+[node name="BasicTile2" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(175, 75)
+neighbors = [NodePath("../BasicTile"), NodePath("../BasicTile5")]
+
+[node name="BasicTile3" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(75, 175)
+neighbors = [NodePath("../BasicTile"), NodePath("../BasicTile9")]
+
+[node name="BasicTile5" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(275, 75)
+neighbors = [NodePath("../BasicTile2"), NodePath("../BasicTile8")]
+
+[node name="BasicTile8" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(375, 75)
+neighbors = [NodePath("../BasicTile5"), NodePath("../BasicTile17")]
+
+[node name="BasicTile9" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(75, 275)
+neighbors = [NodePath("../BasicTile3"), NodePath("../BasicTile11")]
+
+[node name="BasicTile11" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(75, 375)
+neighbors = [NodePath("../BasicTile9"), NodePath("../BasicTile45")]
+
+[node name="BasicTile14" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(375, 375)
+neighbors = [NodePath("../BasicTile15"), NodePath("../BasicTile27")]
+
+[node name="BasicTile15" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(275, 375)
+neighbors = [NodePath("../BasicTile14"), NodePath("../BasicTile48")]
+
+[node name="BasicTile17" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(475, 75)
+neighbors = [NodePath("../BasicTile8"), NodePath("../BasicTile19")]
+
+[node name="BasicTile19" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(475, 175)
+neighbors = [NodePath("../BasicTile17"), NodePath("../BasicTile20"), NodePath("../BasicTile25")]
+
+[node name="BasicTile20" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(575, 175)
+neighbors = [NodePath("../BasicTile19"), NodePath("../BasicTile23")]
+
+[node name="BasicTile21" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(675, 75)
+neighbors = [NodePath("../BasicTile23"), NodePath("../BasicTile24")]
+
+[node name="BasicTile23" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(675, 175)
+neighbors = [NodePath("../BasicTile20"), NodePath("../BasicTile21"), NodePath("../BasicTile29")]
+
+[node name="BasicTile24" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(775, 75)
+neighbors = [NodePath("../BasicTile21"), NodePath("../BasicTile33")]
+
+[node name="BasicTile25" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(475, 275)
+neighbors = [NodePath("../BasicTile19"), NodePath("../BasicTile27")]
+
+[node name="BasicTile27" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(475, 375)
+neighbors = [NodePath("../BasicTile14"), NodePath("../BasicTile25"), NodePath("../BasicTile57")]
+
+[node name="BasicTile29" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(675, 275)
+neighbors = [NodePath("../BasicTile23"), NodePath("../BasicTile31")]
+
+[node name="BasicTile31" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(675, 375)
+neighbors = [NodePath("../BasicTile29"), NodePath("../BasicTile60")]
+
+[node name="BasicTile33" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(875, 75)
+neighbors = [NodePath("../BasicTile24"), NodePath("../BasicTile34")]
+
+[node name="BasicTile34" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(875, 175)
+neighbors = [NodePath("../BasicTile33"), NodePath("../BasicTile39")]
+
+[node name="BasicTile36" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(1075, 175)
+neighbors = [NodePath("../BasicTile38"), NodePath("../BasicTile44")]
+
+[node name="BasicTile38" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(1075, 75)
+neighbors = [NodePath("../BasicTile36")]
+
+[node name="BasicTile39" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(875, 275)
+neighbors = [NodePath("../BasicTile34"), NodePath("../BasicTile40"), NodePath("../BasicTile41")]
+
+[node name="BasicTile40" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(875, 375)
+neighbors = [NodePath("../BasicTile39"), NodePath("../BasicTile69")]
+
+[node name="BasicTile41" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(975, 275)
+neighbors = [NodePath("../BasicTile39"), NodePath("../BasicTile44")]
+
+[node name="BasicTile42" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(1075, 375)
+neighbors = [NodePath("../BasicTile44"), NodePath("../BasicTile70")]
+
+[node name="BasicTile44" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(1075, 275)
+neighbors = [NodePath("../BasicTile36"), NodePath("../BasicTile41"), NodePath("../BasicTile42")]
+
+[node name="BasicTile45" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(75, 475)
+neighbors = [NodePath("../BasicTile11"), NodePath("../BasicTile49")]
+
+[node name="BasicTile48" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(275, 475)
+neighbors = [NodePath("../BasicTile15"), NodePath("../BasicTile53")]
+
+[node name="BasicTile49" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(75, 575)
+neighbors = [NodePath("../BasicTile45"), NodePath("../BasicTile50")]
+
+[node name="BasicTile50" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(175, 575)
+neighbors = [NodePath("../BasicTile49"), NodePath("../BasicTile53")]
+
+[node name="BasicTile53" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(275, 575)
+neighbors = [NodePath("../BasicTile48"), NodePath("../BasicTile50"), NodePath("../BasicTile56")]
+
+[node name="BasicTile56" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(375, 575)
+neighbors = [NodePath("../BasicTile53"), NodePath("../BasicTile61")]
+
+[node name="BasicTile57" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(475, 475)
+neighbors = [NodePath("../BasicTile27"), NodePath("../BasicTile61")]
+
+[node name="BasicTile59" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(775, 475)
+neighbors = [NodePath("../BasicTile60"), NodePath("../BasicTile69")]
+
+[node name="BasicTile60" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(675, 475)
+neighbors = [NodePath("../BasicTile31"), NodePath("../BasicTile59"), NodePath("../BasicTile65")]
+
+[node name="BasicTile61" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(475, 575)
+neighbors = [NodePath("../BasicTile56"), NodePath("../BasicTile57"), NodePath("../BasicTile62")]
+
+[node name="BasicTile62" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(575, 575)
+neighbors = [NodePath("../BasicTile61"), NodePath("../BasicTile65")]
+
+[node name="BasicTile65" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(675, 575)
+neighbors = [NodePath("../BasicTile62"), NodePath("../BasicTile60")]
+
+[node name="BasicTile69" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(875, 475)
+neighbors = [NodePath("../BasicTile40"), NodePath("../BasicTile59"), NodePath("../BasicTile71")]
+
+[node name="BasicTile70" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(1075, 475)
+neighbors = [NodePath("../BasicTile42"), NodePath("../BasicTile71")]
+
+[node name="BasicTile71" parent="Board" node_paths=PackedStringArray("neighbors") instance=ExtResource("1_ig7tw")]
+position = Vector2(975, 475)
+neighbors = [NodePath("../BasicTile69"), NodePath("../BasicTile70"), NodePath("../BasicTile74")]
+
+[node name="BasicTile74" parent="Board" instance=ExtResource("1_ig7tw")]
+position = Vector2(975, 575)
+
+[node name="Player" parent="." instance=ExtResource("2_0xm2m")]
+
+[node name="Button" type="Button" parent="."]
+offset_left = 25.0
+offset_top = 15.0
+offset_right = 55.0
+offset_bottom = 45.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

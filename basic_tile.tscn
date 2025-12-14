@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1vo1576x2ju"]
+
+[ext_resource type="Script" uid="uid://cgpwgag0xdnqj" path="res://basic_tile.gd" id="1_ckjdp"]
+[ext_resource type="Texture2D" uid="uid://dwc3apyq5wjjo" path="res://gametiles_x64.png" id="2_oiw7u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vx4y2"]
+radius = 25.019993
+
+[node name="BasicTile" type="Area2D"]
+script = ExtResource("1_ckjdp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = ExtResource("2_oiw7u")
+hframes = 3
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vx4y2")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
