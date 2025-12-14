@@ -8,3 +8,7 @@ z_index = 1
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_4flbx")
 script = ExtResource("2_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
+position_smoothing_enabled = true

@@ -14,7 +14,8 @@ var possible_targets: Dictionary = {}
 # @onready variables
 @onready var player: Player = $Player
 @onready var board: Node2D = $Board
-@onready var button: TextureButton = $Button
+@onready var button: TextureButton = $CanvasLayer/Button
+@onready var background: Sprite2D = $Background
 #endregion
 
 func _ready() -> void:
@@ -26,12 +27,32 @@ func _ready() -> void:
 	# 2. Set player on starting tile (first child of board for testing)
 	var starting_tile = board.get_child(0)
 	player.set_start_position(starting_tile)
+	
+	# 3. Set camera boundaries
+	setup_camera_boundaries()
 
 
 # 
+func setup_camera_boundaries() -> void:
+	# Assign a variable to the player camera
+	var camera = player.get_node("Camera2D")
+	
+	# Get background dimensions and assign them to a variable
+	var rect = background.get_rect()
+	var pos = background.global_position
+	var bg_scale = background.scale
+	
+	# Calculate boundaries for the camera: Position + (local_boundary * scale)
+	camera.limit_left = pos.x + (rect.position.x * bg_scale.x)
+	camera.limit_right = pos.x + (rect.end.x * bg_scale.x)
+	camera.limit_top = pos.y + (rect.position.y * bg_scale.y)
+	camera.limit_bottom = pos.y + (rect.end.y * bg_scale.y)
+
+
+#
 func _on_button_pressed() -> void:
 	# Deactivate the button
-	button.disabled = true
+	button.visible = false
 	
 	# Random number between 1-6
 	steps_left = randi() % 6 + 1
@@ -50,7 +71,7 @@ func _on_button_pressed() -> void:
 	# Checking if there are actually any targets
 	if possible_targets.is_empty():
 		print("Keine Züge möglich!")
-		button.disabled = false
+		button.visible = true
 		return
 	
 	is_moving = true
@@ -102,4 +123,4 @@ func move_player_along_the_path(path: Array) -> void:
 	
 	print("Zug beendet.")
 	
-	button.disabled = false
+	button.visible = true
