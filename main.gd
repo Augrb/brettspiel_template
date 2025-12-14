@@ -14,7 +14,7 @@ var possible_targets: Dictionary = {}
 # @onready variables
 @onready var player: Player = $Player
 @onready var board: Node2D = $Board
-@onready var button: Button = $Button
+@onready var button: TextureButton = $Button
 #endregion
 
 func _ready() -> void:
